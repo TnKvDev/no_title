@@ -1,0 +1,23 @@
+#ifndef NO_TITLE_WINDOW_H
+#define NO_TITLE_WINDOW_H
+
+#include <GLFW/glfw3.h>
+
+class Window {
+public:
+    Window(int width, int height, const char* title);
+    Window(const char* title);
+
+    ~Window();
+
+    bool shouldDie() const { return glfwWindowShouldClose(m_wnd); }
+    void poll() const { glfwPollEvents(); }
+    void swapBuffers() const { glfwSwapBuffers(m_wnd); }
+
+private:
+    GLFWwindow* m_wnd = nullptr;
+    const char* m_title = nullptr;
+    int m_width = 800, m_height = 600;
+};
+
+#endif //NO_TITLE_WINDOW_H

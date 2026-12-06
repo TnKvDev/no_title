@@ -1,12 +1,19 @@
-#include <GLFW/glfw3.h>
+#include "include/window.h"
 
 #include <iostream>
 
 int main() {
     glfwInit();
 
-    std::cout << "Hello, World!" << std::endl;
+    Window wnd("OpenGL");
 
-    glfwTerminate();
+    while (!wnd.shouldDie()) {
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        wnd.poll();
+        wnd.swapBuffers();
+    }
+
     return 0;
 }
