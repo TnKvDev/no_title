@@ -18,3 +18,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
         glfw
         OpenGL::GL
 )
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+    "src/include/"
+)
