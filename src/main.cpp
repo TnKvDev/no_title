@@ -1,7 +1,5 @@
 #include "include/window.h"
 
-#include <iostream>
-
 int main() {
     glfwInit();
 
