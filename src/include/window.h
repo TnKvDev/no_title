@@ -10,6 +10,16 @@ public:
 
     ~Window();
 
+    // Setters/Getters
+    int getWidth() const { return m_width; }
+    int getHeight() const { return m_height; }
+
+    const char* getTitle() const { return m_title; }
+    void setTitle(const char* title) {
+        glfwSetWindowTitle(m_wnd, title);
+        m_title = title;
+    }
+
     bool shouldDie() const { return glfwWindowShouldClose(m_wnd); }
     void poll() const { glfwPollEvents(); }
     void swapBuffers() const { glfwSwapBuffers(m_wnd); }
