@@ -1,6 +1,6 @@
 #include "../include/graphics/vbo.h"
 
-VBO::VBO(std::vector<GLuint> vertices) {
+VBO::VBO(std::vector<GLfloat> vertices) {
     m_vertices = vertices;
     glGenBuffers(1, &m_handle);
     this->bind();
