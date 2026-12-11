@@ -19,7 +19,7 @@ int main() {
     VBO vbo(vertices);
     VAO vao;
     vao.bind();
-    vao.linkAttrib(&vbo, 0, 3, GL_FLOAT, GL_FALSE, (void*)0);
+    vao.linkAttrib(&vbo, 0, 3, GL_FLOAT, 3 * sizeof(float), (void*)0);
     vao.unbind();
 
     Shader shader("../src/graphics/shader/vertex.glsl", "../src/graphics/shader/fragment.glsl");
@@ -32,7 +32,7 @@ int main() {
         shader.use();
         vao.bind();
         vbo.bind();
-        glDrawArrays(GL_LINE, 0, 3);
+        glDrawArrays(GL_TRIANGLES, 0, 3);
         vbo.unbind();
         vao.unbind();
         shader.nouse();
