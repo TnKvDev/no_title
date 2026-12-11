@@ -16,6 +16,7 @@ public:
     void destroy();
 
     static std::string readShaderFile(const std::string& path);
+    static void checkShader(GLuint);
 
 private:
     GLuint m_program;
