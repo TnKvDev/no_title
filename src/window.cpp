@@ -40,6 +40,10 @@ Window::Window(const char* title) {
     );
 
     glfwMakeContextCurrent(m_wnd);
+
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+        throw std::runtime_error("Failed to initialize GLAD\n");
+    }
 }
 
 Window::~Window() {
