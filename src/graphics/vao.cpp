@@ -17,6 +17,7 @@ void VAO::linkAttrib(VBO* vbo, GLuint index, GLint size,
     
     vbo->bind();
     glVertexAttribPointer(index, size, type, GL_FALSE, stride, offset);
+    glEnableVertexAttribArray(index);
     vbo->unbind();
 }
 
