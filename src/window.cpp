@@ -1,5 +1,7 @@
 #include "include/window.h"
 
+#include <iostream>
+
 Window::Window(int width, int height, const char* title) {
     m_width = width; m_height = height;
     m_title = title;
@@ -16,6 +18,11 @@ Window::Window(int width, int height, const char* title) {
     );
 
     glfwMakeContextCurrent(m_wnd);
+
+    glfwMakeContextCurrent(m_wnd);
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+        throw std::runtime_error("Failed to initialize GLAD\n");
+    }
 }
 
 Window::Window(const char* title) {

@@ -1,6 +1,7 @@
 #ifndef NO_TITLE_WINDOW_H
 #define NO_TITLE_WINDOW_H
 
+#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 class Window {
