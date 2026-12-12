@@ -6,7 +6,7 @@
 
 class VBO : public Buffer {
 public:
-    VBO(std::vector<GLfloat> vertices);
+    VBO(std::vector<GLfloat>& vertices);
     ~VBO() override;
 
     void bind() override;
