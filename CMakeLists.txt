@@ -15,8 +15,8 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "src/*.cpp")
 
 list(APPEND SOURCES ${GLAD_SOURCE})
 
-# GLFW Submodule
 add_subdirectory(./ext/glfw)
+add_subdirectory(./ext/glm)
 
 add_executable(no_title ${SOURCES})
 
