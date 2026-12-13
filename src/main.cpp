@@ -1,14 +1,12 @@
-#include "include/graphics/vao.h"
-#include "include/graphics/vbo.h"
-#include "include/graphics/ebo.h"
-#include "include/graphics/shader.h"
+#include "include/graphics/mesh.h"
 #include "include/window.h"
 
 #include <vector>
 
-// TODO add the EBO buffer 
+#define VPATH "../src/graphics/shader/vertex.glsl"
+#define FPATH "../src/graphics/shader/fragment.glsl"
 
-std::vector<float> vertices = {
+std::vector<GLfloat> vertices = {
     -0.5f, -0.5f, 0.0f,
      0.5f, -0.5f, 0.0f,
      0.0f,  0.5f, 0.0f   
@@ -23,30 +21,14 @@ int main() {
 
     Window wnd("OpenGL");
 
-    VBO vbo(vertices);
-    VAO vao;
-    EBO ebo(indices);
-
-    vao.bind();
-    vao.linkAttrib(&vbo, 0, 3, GL_FLOAT, 3 * sizeof(float), (void*)0);
-    vao.unbind();
-
-    Shader shader("../src/graphics/shader/vertex.glsl", "../src/graphics/shader/fragment.glsl");
+    Mesh triangle(vertices, indices, VPATH, FPATH);
 
     while (!wnd.shouldDie()) {
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
         // RENDER START
-        shader.use();
-        vao.bind();
-        vbo.bind();
-        ebo.bind();
-        glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, 0);
-        ebo.unbind();
-        vbo.unbind();
-        vao.unbind();
-        shader.nouse();
+        triangle.draw();
         // RENDER END
 
         wnd.poll();
