@@ -2,6 +2,8 @@
 #define NO_TITLE_SHADER_H
 
 #include <glad/glad.h>
+#include <glm.hpp>
+
 #include <string>
 
 class Shader {
@@ -14,6 +16,8 @@ public:
     void use();
     void nouse();
     void destroy();
+
+    void setUniformMat4(const char* name, const glm::mat4& value);
 
     static std::string readShaderFile(const std::string& path);
     static void checkShader(GLuint);
