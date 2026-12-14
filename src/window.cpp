@@ -18,6 +18,7 @@ Window::Window(int width, int height, const char* title) {
     );
 
     glfwMakeContextCurrent(m_wnd);
+    glfwSetFramebufferSizeCallback(m_wnd, setFramebufferCallback);
 
     glfwMakeContextCurrent(m_wnd);
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
@@ -38,6 +39,7 @@ Window::Window(const char* title) : m_title(title) {
     );
 
     glfwMakeContextCurrent(m_wnd);
+    glfwSetFramebufferSizeCallback(m_wnd, setFramebufferCallback);
 
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
         throw std::runtime_error("Failed to initialize GLAD\n");

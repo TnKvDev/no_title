@@ -28,6 +28,10 @@ public:
     void swapBuffers() const { glfwSwapBuffers(m_wnd); }
     void processInput(std::function<void(GLFWwindow* win)>) const;
 
+    static void setFramebufferCallback(GLFWwindow* wnd, int width, int height) {
+        glViewport(0, 0, width, height);
+    }
+
 private:
     GLFWwindow* m_wnd = nullptr;
     const char* m_title = nullptr;
