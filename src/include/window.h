@@ -4,6 +4,8 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
+#include <functional>
+
 class Window {
 public:
     Window(int width, int height, const char* title);
@@ -24,6 +26,7 @@ public:
     bool shouldDie() const { return glfwWindowShouldClose(m_wnd); }
     void poll() const { glfwPollEvents(); }
     void swapBuffers() const { glfwSwapBuffers(m_wnd); }
+    void processInput(std::function<void(GLFWwindow* win)>) const;
 
 private:
     GLFWwindow* m_wnd = nullptr;

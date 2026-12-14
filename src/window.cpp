@@ -44,7 +44,13 @@ Window::Window(const char* title) : m_title(title) {
     }
 }
 
+
+void Window::processInput(std::function<void(GLFWwindow* win)> input) const {
+    input(m_wnd);
+}
+
 Window::~Window() {
     glfwDestroyWindow(m_wnd);
     glfwTerminate();
 }
+
