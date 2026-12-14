@@ -27,6 +27,14 @@ int main() {
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
+        wnd.processInput([] (GLFWwindow* w) {
+            if (glfwGetKey(w, GLFW_KEY_Q) == GLFW_PRESS) {
+                glfwSetWindowShouldClose(w, GLFW_TRUE);
+            } else if (glfwGetKey(w, GLFW_KEY_W) == GLFW_PRESS) {
+                
+            }
+        });
+
         // RENDER START
         triangle.draw();
         // RENDER END

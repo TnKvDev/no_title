@@ -39,6 +39,12 @@ void Shader::nouse() {
     glUseProgram(0);
 }
 
+void Shader::setUniformMat4(const char* name, const glm::mat4& value) {
+    this->use();
+    GLint location = glGetUniformLocation(m_program, name);
+    glUniformMatrix4fv(location, 1, GL_FALSE, &value[0][0]);
+}
+
 void Shader::destroy() {
     glDeleteProgram(m_program);
 }
