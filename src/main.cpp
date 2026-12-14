@@ -19,7 +19,7 @@ std::vector<GLuint> indices = {
 int main() {
     glfwInit();
 
-    Window wnd("OpenGL");
+    Window wnd("no title");
 
     Mesh triangle(vertices, indices, VPATH, FPATH);
 
