@@ -1,4 +1,4 @@
-#include "../include/graphics/mesh.h"
+#include "mesh.h"
 
 Mesh::Mesh(std::vector<GLfloat> vertices,
            std::vector<GLuint> indices,

@@ -1,4 +1,4 @@
-#include "../include/graphics/vbo.h"
+#include "vbo.h"
 
 VBO::VBO(std::vector<GLfloat>& vertices) {
     m_vertices = vertices;

@@ -1,4 +1,4 @@
-#include "../include/graphics/ebo.h"
+#include "ebo.h"
 
 EBO::EBO(std::vector<GLuint>& indices) {
     m_indices = indices;

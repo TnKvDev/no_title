@@ -1,4 +1,4 @@
-#include "../include/graphics/vao.h"
+#include "vao.h"
 
 VAO::VAO() {
     glGenVertexArrays(1, &m_handle);
